@@ -1,0 +1,46 @@
+// Prisma schema for Bengal Bites
+// You can switch to PostgreSQL by changing the provider and DATABASE_URL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Item {
+  id        Int      @id @default(autoincrement())
+  name      String
+  price     Float
+  minOrder  Int      @default(1)
+  category  String   @default("")
+  orders    OrderItem[]
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  createdAt     DateTime    @default(now())
+  items         OrderItem[]
+  total         Float
+  customerName  String?
+  paymentMethod String?
+}
+
+model OrderItem {
+  id      Int    @id @default(autoincrement())
+  order   Order  @relation(fields: [orderId], references: [id])
+  orderId Int
+  item    Item   @relation(fields: [itemId], references: [id])
+  itemId  Int
+  quantity Int
+}
+
+model Expense {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  String   @default("")
+  amount    Float
+  createdAt DateTime @default(now())
+}

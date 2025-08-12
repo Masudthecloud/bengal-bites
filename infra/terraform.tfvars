@@ -1,0 +1,5 @@
+resource_group_name = "bengal-bites-rg"
+location = "Central US"
+app_service_plan_name = "bengalbites-plan"
+web_app_name = "bengalbites-app"
+subscription_id = "fdf95146-a622-43e0-b641-e108cadb4c7c"
